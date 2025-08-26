@@ -1,17 +1,15 @@
 // Criação do elemento squaser que irá compor o tabuleiro
-import { useState } from 'react';
+// import { useState } from 'react';
 import './App.css';
 
 
-function Square({valor}){
-    const [valor,setValor] = useState(null);
-
-
-    function handleClick() {
-        setValor('X');
-    }
+function Square({valor, onSquareClick}){
+    // const [valor,setValor] = useState(null);
+    // function handleClick() {
+    //     setValor('X');
+    // }
     return(
-        <button className="Square" onClick={handleClick}>{valor}</button>
+        <button className="Square" onClick={onSquareClick}>{valor}</button>
     )
 }
 
