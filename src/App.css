@@ -1,0 +1,48 @@
+.square {
+  background-color: rgba(56, 56, 56, 0.671);
+  color: #ef5151;
+  height: 100px;
+  width: 100px;
+  font-size: 50px;
+  position: relative;
+  border: 1px solid #444; 
+  outline: none;
+  cursor: pointer;
+  flex-direction: column;
+  box-sizing: border-box;     /* evita o botão "crescer" quando tem borda */
+  flex-direction: column;
+}
+
+.square:focus {
+  outline: none;
+}
+
+.square:active {
+  transform: none;   
+  position: relative;         /* remove o "apertar" do clique */
+}
+
+.status {
+  margin: 25px;
+  padding: auto;
+  font-size: 25px;
+  font-weight: bold;
+  color: #ef5151;
+}
+
+.reset {
+  margin-top: 20px;
+  padding: 10px 15px;
+  font-size: 18px;
+  font-weight: bold;
+  color: #ef5151;
+  background-color: #444;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.reset:hover {
+  background-color: #676666;
+}
