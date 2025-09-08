@@ -1,46 +1,80 @@
-// Criação do elemento squaser que irá compor o tabuleiro
-// import { useState } from 'react';
 import { useState } from 'react';
 import './App.css';
 
-
-function Square({valor, onSquareClick}){
-    // const [valor,setValor] = useState(null);
-    // function handleClick() {
-    //     setValor('X');
-    // }
-    return(
-        <button className="Square" onClick={onSquareClick}>{valor}</button>
-    )
+function Square({ valor, onSquareClick }) {
+  return (
+    <button className="Square" onClick={onSquareClick}>
+      {valor}
+    </button>
+  );
 }
 
-export default function Tabuleiro(){
-    const [squares, setSquares] = useState(Array(9).fill(null));
+export default function Tabuleiro() {
+  const [squares, setSquares] = useState(Array(9).fill(null));
+  const [xIsNext, setXIsNext] = useState(true);
+  const [winner, setWinner] = useState(null);
 
-    function handleClick(i) {
-        const nextSquares = squares.slice();
-        nextSquares[i] = "X";
-        setSquares (nextSquares);
+  function handleClick(i) {
+    if (squares[i] || winner) return;
+
+    const nextSquares = squares.slice();
+    nextSquares[i] = xIsNext ? "X" : "O";
+    setSquares(nextSquares);
+    setXIsNext(!xIsNext);
+    checkWinner(nextSquares);
+  }
+
+  function checkWinner(squares) {
+    const lines = [
+      [0, 1, 2],
+      [3, 4, 5],
+      [6, 7, 8],
+      [0, 3, 6],
+      [1, 4, 7],
+      [2, 5, 8],
+      [0, 4, 8],
+      [2, 4, 6],
+    ];
+
+    for (let [a, b, c] of lines) {
+      if (squares[a] && squares[a] === squares[b] && squares[a] === squares[c]) {
+        setWinner(squares[a]);
+        return;
+      }
     }
-    return (
-        <div>
-        <div>
-            <Square valor={squares[0] } onSquareClick={() =>{handleClick(0)}}/>
-            <Square valor={squares[1] } onSquareClick={() =>{handleClick(1)}}/>
-            <Square valor={squares[2] } onSquareClick={() =>{handleClick(2)}}/>
-        </div>
 
-        <div>
-              <Square valor={squares[3]} onSquareClick={() =>{handleClick(3)}}/>
-              <Square valor={squares[4]} onSquareClick={() =>{handleClick(4)}}/>
-              <Square valor={squares[5]} onSquareClick={() =>{handleClick(5)}}/>
-        </div>
+    if (!squares.includes(null)) {
+      setWinner("Empate");
+    }
+  }
 
-        <div>
-              <Square valor={squares[6]} onSquareClick={() =>{handleClick(6)}}/>   
-              <Square valor={squares[7]} onSquareClick={() =>{handleClick(7)}}/>
-              <Square valor={squares[8]} onSquareClick={() =>{handleClick(8)}}/>
-        </div>
-        </div>
-    )
+  function resetGame() {
+    setSquares(Array(9).fill(null));
+    setXIsNext(true);
+    setWinner(null);
+  }
+
+  return (
+    <div className="game-container">
+      <h1>Jogo da Velha</h1>
+
+      <div className="board">
+        {squares.map((valor, i) => (
+          <Square key={i} valor={valor} onSquareClick={() => handleClick(i)} />
+        ))}
+      </div>
+
+      <div className="message">
+        {winner
+          ? winner === "Empate"
+            ? "Deu Velha!"
+            : `O vencedor é: ${winner}`
+          : `Próximo jogador: ${xIsNext ? "X" : "O"}`}
+      </div>
+
+      <button className="reset-btn" onClick={resetGame}>
+        Jogar Novamente
+      </button>
+    </div>
+  );
 }
