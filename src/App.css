@@ -1,5 +1,66 @@
-.square{
-  font-size: medium;
-  color: bluee;
-  height: 100px;
+body {
+  margin: 0;
+  padding: 0;
+  background:linear-gradient(to right, rgb(38, 38, 38), rgb(143, 1, 1) );
+  color: rgb(255, 255, 255);
+  font-family: Arial, sans-serif;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+}
+
+.game-container {
+  text-align: center;
+}
+
+h1 {
+  margin-bottom: 20px;
+  font-size: 2.5rem;
+  color: rgb(255, 254, 254);
+}
+
+.board {
+  display: grid;
+  grid-template-columns: repeat(3, 120px);
+  grid-template-rows: repeat(3, 120px);
+  gap: 8px;
+  justify-content: center;
+  margin: 0 auto 20px auto;
+}
+
+.Square {
+  width: 120px;
+  height: 120px;
+  font-size: 2.5rem;
+  font-weight: bold;
+  background: black;
+  color: rgb(252, 252, 252);
+  border: 2px solid red;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.Square:hover {
+  background: #454545;
+}
+
+.message {
+  font-size: 1.5rem;
+  margin-bottom: 20px;
+}
+
+.reset-btn {
+  padding: 10px 20px;
+  font-size: 1.1rem;
+  background: red;
+  color: white;
+  border: none;
+  cursor: pointer;
+  transition: 0.2s;
+  border-radius: 5px;
+}
+
+.reset-btn:hover {
+  background: rgb(158, 158, 158);
 }
